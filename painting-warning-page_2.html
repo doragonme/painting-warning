@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>その塗装工事、本当に必要ですか？ | 京都建築トラスト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1208;
+    --ink-mid: #3d2f1a;
+    --ink-light: #6b5740;
+    --paper: #f9f5ef;
+    --paper-warm: #f0e8d8;
+    --paper-dark: #e8dcc8;
+    --red: #b91c1c;
+    --red-dark: #7f1d1d;
+    --red-light: #fef2f2;
+    --amber: #92400e;
+    --amber-light: #fef3c7;
+    --gold: #b45309;
+    --green: #14532d;
+    --green-light: #f0fdf4;
+    --border: rgba(30,20,5,0.15);
+    --border-heavy: rgba(30,20,5,0.35);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 39px,
+        rgba(255,255,255,0.03) 39px,
+        rgba(255,255,255,0.03) 40px
+      );
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.15);
+    max-width: 200px;
+  }
+
+  .hero-warning-badge {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 6px 16px;
+    margin-bottom: 40px;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .hero-headline {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 900;
+    font-size: clamp(36px, 7vw, 72px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .hero-headline .accent {
+    color: var(--red);
+    display: inline-block;
+    position: relative;
+  }
+
+  .hero-sub-headline {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 400;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+
+  .hero-stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 56px;
+  }
+  .hero-stat {
+    padding: 24px 20px;
+    background: rgba(255,255,255,0.03);
+  }
+  .hero-stat-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 48px;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .hero-stat-num span {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 24px;
+  }
+  .hero-stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--red);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 18px 36px;
+    text-decoration: none;
+    transition: background 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .hero-cta:hover { background: var(--red-dark); }
+  .hero-cta svg { width: 16px; height: 16px; }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ── ALERT BLOCK ── */
+  .alert-block {
+    background: var(--paper);
+    border-left: 4px solid var(--red);
+    padding: 32px 40px;
+    margin: 0;
+  }
+  .alert-block-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* ── SECTION LABELS ── */
+  .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .label::after {
+    content: '';
+    height: 1px;
+    width: 40px;
+    background: var(--red);
+    opacity: 0.4;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .h2-light { color: var(--paper); }
+
+  .lead {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--ink-mid);
+    margin-bottom: 24px;
+  }
+
+  .body-text {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--ink-light);
+  }
+
+  /* ── CONTRAST BLOCK ── */
+  .contrast-block {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 40px;
+  }
+  .contrast-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border-heavy);
+    margin: 40px 0;
+  }
+  .compare-col {
+    padding: 0;
+  }
+  .compare-col + .compare-col {
+    border-left: 1px solid var(--border-heavy);
+  }
+  .compare-header {
+    padding: 20px 24px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border-heavy);
+  }
+  .compare-header.bad {
+    background: var(--red-dark);
+    color: #fff;
+  }
+  .compare-header.good {
+    background: var(--green);
+    color: #fff;
+  }
+  .compare-item {
+    padding: 14px 24px;
+    font-size: 14px;
+    line-height: 1.6;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--ink-mid);
+  }
+  .compare-item:last-child { border-bottom: none; }
+  .compare-item .icon { flex-shrink: 0; margin-top: 2px; }
+
+  /* ── CASE STUDIES ── */
+  .case-studies-bg {
+    background: var(--paper-warm);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 40px;
+  }
+  .case-studies-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .case-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 40px;
+  }
+
+  .case-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    padding: 36px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .case-card:last-child { border-bottom: 1px solid var(--border); }
+  .case-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--red);
+  }
+
+  .case-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 64px;
+    line-height: 1;
+    color: rgba(30,20,5,0.06);
+    position: absolute;
+    right: 32px;
+    top: 20px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .case-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 3px 10px;
+    margin-bottom: 16px;
+  }
+
+  .case-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .case-body {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--ink-light);
+    margin-bottom: 20px;
+  }
+
+  .case-loss {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--red-light);
+    border: 1px solid rgba(185,28,28,0.2);
+    padding: 10px 18px;
+  }
+  .case-loss-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--red);
+  }
+  .case-loss-amount {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 28px;
+    color: var(--red);
+    letter-spacing: 0.03em;
+  }
+
+  .case-lesson {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: var(--amber-light);
+    border-left: 3px solid var(--amber);
+    font-size: 13px;
+    color: var(--amber);
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  /* ── PROCESS FLOW ── */
+  .flow-section {
+    background: var(--ink);
+    padding: 80px 40px;
+    color: var(--paper);
+  }
+  .flow-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+    margin-top: 48px;
+    position: relative;
+  }
+  .flow-step {
+    padding: 28px 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-right: none;
+    position: relative;
+  }
+  .flow-step:last-child { border-right: 1px solid rgba(255,255,255,0.08); }
+  .flow-step-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 42px;
+    line-height: 1;
+    color: rgba(255,255,255,0.1);
+    margin-bottom: 10px;
+  }
+  .flow-step-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+  .flow-step-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+  }
+  .flow-step.highlight {
+    background: rgba(185,28,28,0.15);
+    border-color: rgba(185,28,28,0.3);
+  }
+  .flow-step.highlight .flow-step-num { color: rgba(185,28,28,0.5); }
+  .flow-step.highlight .flow-step-title { color: #fca5a5; }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    background: var(--red);
+    padding: 80px 40px;
+    text-align: center;
+    color: #fff;
+  }
+  .final-cta .h2 { color: #fff; margin-bottom: 12px; }
+  .final-cta-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+  .btn-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    color: var(--red);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 18px 40px;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: opacity 0.2s;
+  }
+  .btn-white:hover { opacity: 0.9; }
+
+  /* ── FOOTER NAV ── */
+  .page-footer {
+    background: var(--ink);
+    padding: 40px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .page-footer p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-inner > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-eyebrow    { animation-delay: 0.1s; }
+  .hero-warning-badge { animation-delay: 0.2s; }
+  .hero-headline   { animation-delay: 0.3s; }
+  .hero-sub-headline { animation-delay: 0.4s; }
+  .hero-stat-row   { animation-delay: 0.5s; }
+  .hero-cta        { animation-delay: 0.6s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero-inner, .section, .case-studies-inner, .flow-inner, .contrast-inner {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .alert-block { padding: 24px 20px; }
+    .case-card { padding: 28px 24px; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .compare-col + .compare-col { border-left: none; border-top: 1px solid var(--border-heavy); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">京都建築トラスト ／ 改修工事の正しい進め方</p>
+    <div class="hero-warning-badge">⚠ 工事を発注する前に、必ずお読みください</div>
+    <h1 class="hero-headline">
+      その塗装工事、<br>
+      本当に<span class="accent">必要</span>ですか？
+    </h1>
+    <p class="hero-sub-headline">
+      塗装屋に頼む前に知っておきたい、<br>建物改修の「正しい順序」と、間違えたときに起きること。
+    </p>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <div class="hero-stat-num">450<span>万</span></div>
+        <div class="hero-stat-label">塗装後に判明した腐食で<br>無駄になった工事費（実例①）</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">2<span>度</span></div>
+        <div class="hero-stat-label">足場を建てる羽目になった<br>誤判断の実例（実例②）</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">2<span>年後</span></div>
+        <div class="hero-stat-label">塗装工事の翌年に<br>全面葺き替えとなった屋根（実例③）</div>
+      </div>
+    </div>
+    <a href="#cases" class="hero-cta">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M8 3v10M3 8l5 5 5-5"/>
+      </svg>
+      実例を読む
+    </a>
+  </div>
+</section>
+
+<!-- ════ ALERT ════ -->
+<div class="alert-block">
+  <div class="alert-block-inner">
+    <p class="label">問題の本質</p>
+    <h2 class="h2">塗装屋は、「塗ること」しか考えない。</h2>
+    <p class="lead">
+      外壁や屋根の劣化が気になり始めたとき、多くの方が「まず塗装屋に相談しよう」と考えます。しかしそれは、大きなリスクをはらんでいます。
+    </p>
+    <p class="body-text">
+      塗装専門業者の答えは、どんな状況であっても「塗装」です。屋根専門業者に相談すれば「屋根工事」を提案されます。専門が偏れば、判断も偏る。それは業者側の怠慢ではなく、専門業者という構造上、避けられない問題です。<br><br>
+      本当に必要なのは、塗装の前に、<strong>「この建物を今どう直すべきか」を判断できる目</strong>です。塗装はあくまで改修手段のひとつに過ぎません。状況によっては、塗装ではなく素材交換が正解であることも、塗装自体がまったく無意味なことも、あるのです。
+    </p>
+  </div>
+</div>
+
+<!-- ════ COMPARISON ════ -->
+<section class="section">
+  <p class="label">正しいルートと間違ったルート</p>
+  <h2 class="h2">誰に最初に頼むか、で結果が変わる。</h2>
+
+  <div class="compare-grid">
+    <div class="compare-col">
+      <div class="compare-header bad">✗ 塗装屋・専門業者に最初に相談した場合</div>
+      <div class="compare-item">
+        <span class="icon" style="color:#b91c1c;">▶</span>
+        「塗れば直ります」という前提で話が進む
+      </div>
+      <div class="compare-item">
+        <span class="icon" style="color:#b91c1c;">▶</span>
+        内部劣化・素材の限界を見落とす
+      </div>
+      <div class="compare-item">
+        <span class="icon" style="color:#b91c1c;">▶</span>
+        根本原因が解決されないまま工事完了
+      </div>
+      <div class="compare-item">
+        <span class="icon" style="color:#b91c1c;">▶</span>
+        数年後に再工事・二重コストが発生
+      </div>
+      <div class="compare-item">
+        <span class="icon" style="color:#b91c1c;">▶</span>
+        最初の塗装費・足場代が完全に無駄になる
+      </div>
+    </div>
+    <div class="compare-col">
+      <div class="compare-header good">✓ 総合建築業者に最初に相談した場合</div>
+      <div class="compare-item">
+        <span class="icon" style="color:#14532d;">▶</span>
+        建物全体の状況を中立的に診断
+      </div>
+      <div class="compare-item">
+        <span class="icon" style="color:#14532d;">▶</span>
+        「塗装が有効か」「素材交換が先か」を正確に判断
+      </div>
+      <div class="compare-item">
+        <span class="icon" style="color:#14532d;">▶</span>
+        根本原因を解消してから工事を実施
+      </div>
+      <div class="compare-item">
+        <span class="icon" style="color:#14532d;">▶</span>
+        一度の工事で長期的な効果が得られる
+      </div>
+      <div class="compare-item">
+        <span class="icon" style="color:#14532d;">▶</span>
+        無駄な出費・二重コストが生じない
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ════ CASES ════ -->
+<div id="cases" class="case-studies-bg">
+  <div class="case-studies-inner">
+    <p class="label">実例</p>
+    <h2 class="h2">「塗装したのに、こうなった」—— 実際に起きたこと</h2>
+    <p class="body-text" style="margin-bottom:0;">
+      これらはすべて、弊社が調査・改修に関わった実際の現場です。<br>共通するのは「最初の判断を間違えた」という一点です。
+    </p>
+
+    <div class="case-grid">
+
+      <!-- CASE 1 -->
+      <div class="case-card">
+        <span class="case-num">01</span>
+        <div class="case-tag">輸入住宅 / 外壁全面塗装</div>
+        <h3 class="case-title">「キレイに塗った」その1年後、<br>建物の内側で腐食は静かに進んでいた。</h3>
+        <p class="case-body">
+          天然木を外壁装飾に多用した某有名輸入住宅。外壁の全面塗装工事を完了し、見た目は見違えるほど美しくなった。しかし、その１年後に行われた点検で、木材の腐食が著しく進行していることが判明。大型デッキの解体と再生工事が必要となった。<br><br>
+          塗装工事の段階で「内部への水分侵入経路」が塞がれていなかったことが原因。塗膜が水を閉じ込め、気づかないまま腐食を加速させていた。
+        </p>
+        <div class="case-loss">
+          <div class="case-loss-label">無駄になった工事費用</div>
+          <div class="case-loss-amount">450万円</div>
+        </div>
+        <div class="case-lesson">
+          ▶ 木部の塗装は、防水性能の確認と腐食診断が先。「塗ったから保護できた」は、根拠のない思い込みになりうる。
+        </div>
+      </div>
+
+      <!-- CASE 2 -->
+      <div class="case-card">
+        <span class="case-num">02</span>
+        <div class="case-tag">一般住宅 / 窯業系破風 塗り替え</div>
+        <h3 class="case-title">足場を二度建てた。<br>最初の工事は、やらなければよかった。</h3>
+        <p class="case-body">
+          建物正面のデザインを担う窯業系破風に、塗膜割れ・黒ずみ・ひび割れが発生。足場を組んで塗り替えを行い、見た目は修復されたように見えた。<br><br>
+          しかし、その後も劣化の進行は止まらず、数年後に再び足場を組み、今度は破風そのものの交換と付帯する屋根板金工事が必要となった。最初の塗装費と足場代は、すべて無駄になった。<br><br>
+          原因は明確だ——<strong>破風はすでに内部まで腐食が進んでおり、塗装が効果を持てる状態ではなかった</strong>。それどころか、塗膜が内部の滞留水を閉じ込め、冬季の凍結膨張によりかえって破壊を加速させていた。表面だけを見て「塗れば直る」と判断したことが、すべての誤りの起点だった。
+        </p>
+        <div class="case-loss">
+          <div class="case-loss-label">二重にかかった足場・塗装費用</div>
+          <div class="case-loss-amount">全額 無駄</div>
+        </div>
+        <div class="case-lesson">
+          ▶ 塗装の適否判断は、表面ではなく内部の状態で決まる。診断なき施工は、問題の隠蔽でしかない。
+        </div>
+      </div>
+
+      <!-- CASE 3 -->
+      <div class="case-card">
+        <span class="case-num">03</span>
+        <div class="case-tag">一般住宅 / セメント屋根瓦 塗装</div>
+        <h3 class="case-title">雨漏りは止まらなかった。<br>２年後、屋根は全部葺き替えになった。</h3>
+        <p class="case-body">
+          雨漏りの原因をセメント屋根瓦の部分的な割れと塗膜剥がれと判断し、全面塗装と割れ瓦の補修を実施。工事直後こそ症状は落ち着いたように見えたが、雨漏りは完全には止まらなかった。<br><br>
+          その後も状況は改善せず、工事から２年後に屋根の全面葺き替えを余儀なくされた。最初の塗装工事にかけた費用と時間は、完全に無駄になった。<br><br>
+          後の調査で、雨漏りの真因は瓦表面の劣化ではなく、下地防水層の経年破断と構造的な問題であったことが判明。塗装で解決できる問題ではなく、最初から葺き替えが正解だった。
+        </p>
+        <div class="case-loss">
+          <div class="case-loss-label">塗装費用 ＋ 2年間の被害拡大</div>
+          <div class="case-loss-amount">全損</div>
+        </div>
+        <div class="case-lesson">
+          ▶ 屋根塗装は「雨漏り補修」にはならない。雨漏りの診断には、防水層・構造まで含む専門的な検査が必要。
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════ FLOW ════ -->
+<section class="flow-section">
+  <div class="flow-inner">
+    <p class="label" style="color:rgba(255,255,255,0.4);">正しい改修の流れ</p>
+    <h2 class="h2 h2-light">建物改修は、この順序で考える。</h2>
+    <p class="body-text" style="color:rgba(255,255,255,0.45); margin-bottom:0;">
+      塗装はあくまで「手段のひとつ」。最初にすべきことは診断です。
+    </p>
+    <div class="flow-steps">
+      <div class="flow-step highlight">
+        <div class="flow-step-num">01</div>
+        <div class="flow-step-title">現状診断</div>
+        <div class="flow-step-desc">建物全体を俯瞰し、劣化の種類・原因・範囲を正確に把握する</div>
+      </div>
+      <div class="flow-step highlight">
+        <div class="flow-step-num">02</div>
+        <div class="flow-step-title">改修方針の決定</div>
+        <div class="flow-step-desc">塗装で対応すべきか、素材交換か、補修か——手段を選ぶ</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">03</div>
+        <div class="flow-step-title">施工計画の立案</div>
+        <div class="flow-step-desc">工程・費用・優先順位を整理し、工事の全体像を明確にする</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">04</div>
+        <div class="flow-step-title">工事の実施</div>
+        <div class="flow-step-desc">方針に基づき施工。塗装が最善であれば、ここで初めて塗る</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ MESSAGE ════ -->
+<section class="section">
+  <p class="label">弊社について</p>
+  <h2 class="h2">「塗装以外わかりません」では、<br>あなたの建物は守れない。</h2>
+  <p class="lead">
+    京都建築トラストは、外壁塗装・防水・大規模修繕・屋根工事・解体・外構まで一貫して手がける建築の総合業者です。
+  </p>
+  <p class="body-text">
+    私たちが最も重視するのは、工事を受注することではなく、<strong>「あなたの建物に本当に必要なことを正直に伝えること」</strong>です。場合によっては、「今は工事の必要なし」とお答えすることもあります。<br><br>
+    売りたい工事ではなく、必要な工事をご提案します。それが私たちの仕事の軸です。
+  </p>
+</section>
+
+<!-- ════ FINAL CTA ════ -->
+<section class="final-cta">
+  <h2 class="h2">まず、診断からはじめませんか。</h2>
+  <p class="final-cta-sub">
+    工事の前に、「本当に必要な工事」を一緒に考えます。<br>現地調査・建物診断のご相談は、お気軽にどうぞ。
+  </p>
+  <a href="/contact" class="btn-white">
+    無料相談・お問い合わせ →
+  </a>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer class="page-footer">
+  <p>京都建築トラスト ／ kyoto-a-trust.co.jp</p>
+</footer>
+
+</body>
+</html>
